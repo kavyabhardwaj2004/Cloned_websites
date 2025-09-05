@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>youtube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+            background-color: black;
+        }
+        .top-bar{
+            height: 50px;
+            width: 1260px;
+            border: 2px solid black;
+            
+        }
+        .icon-1 img{
+            background-repeat: no-repeat;
+            width: 22px;
+            height: 22px;
+            position: absolute;
+            top: 14px;
+            left: 15px;
+            border: 1px grey;
+            /* border-radius: 50%; */
+        }
+        .icon-1 img:hover {
+            background-color: rgb(151, 154, 151);
+            height: 22px;
+            width: 22px;
+            position: absolute;
+            border-width: 30px;
+        }
+        .yt-logo img{
+            height: 45px;
+            width: 150px;
+            position: relative;
+            left: 60px;
+            top: 2px;
+        }
+        .search-bar input{
+            border: 1px solid rgb(69, 68, 68);
+            border-radius: 30px;
+            height: 45px;
+            width: 630px;
+            position: absolute;
+            left: 340px;
+            top: 3.4px;
+            font-size: large;
+        }
+        .search-bar i{
+            position: absolute;
+            left: 935px;
+            top: 1rem;
+        }
+        .microphone-border{
+            background-color: rgb(69, 68, 68);
+            border: 1px solid rgb(69, 68, 68);
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;    
+            position: absolute;
+            left: 980px;   
+            top: 0.4rem;
+        }
+        .microphone-border i{
+            color: white;
+            font-size: 21px;
+            position: relative;
+            top: 10px;
+            background: transparent;
+            left: 12px;
+        }
+        .microphone-border:hover{
+            background-color: rgb(120, 119, 119);
+            border: 1px solid rgb(120, 119, 119);
+            transition: ease-in 0.2s;
+        }
+        .create{
+            height: 33px;
+            width: 70px;
+            border: 1px solid rgb(120, 119, 119);
+            background-color: rgb(120, 119, 119);
+            border-radius: 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            position: absolute;
+            left: 1060px;
+            top: 0.6rem;
+        }
+        .bell{
+            background-color: black;
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;    
+            position: absolute;
+            left: 1155px;   
+            top: 0.4rem;
+        }
+        .bell i{
+            color: white;
+            font-size: 21px;
+            position: relative;
+            top: 10px;
+            background: transparent;
+            left: 11px;
+        }
+        .bell:hover{
+            background-color: rgb(120, 119, 119);
+            border: 1px solid rgb(120, 119, 119);
+            transition: ease-in 0.2s;
+        }
+        .account img{
+            height: 40px;
+            width: 40px;    
+            position: absolute;
+            left: 1213px;   
+            top: 0.4rem;
+            background: transparent;
+            border: 1px;
+            border-radius: 50%;
+        }
+        .left-bar{
+            border: 2px solid black;
+            position: sticky;
+            top: 17px;
+            left: 3px;
+            width: 80px;
+            height: 280px;
+            display: flex;
+            /* flex-direction: column; */
+            /* justify-content: space-between;  */
+        }
+        .left-bar-contents{
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            
+        }
+        .home{
+            position: relative;
+            top: 5px;
+        }
+        .home h5{
+            position: relative;
+            top: 5px;
+        }
+        .shorts{
+            position: relative;
+            top: 40px;
+        }
+        .subscription{
+            position: relative;
+            top: 75px;
+        }
+        .user{
+            position: relative;
+            top: 110px;
+        }
+        /* .mv-contents {
+            position: static;
+        } */
+        .mv-contents h5{
+            color: white;
+            height: 25px;
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            /* border: 1px solid rgb(120, 119, 119); */
+            /* background-color: rgb(120, 119, 119); */
+            /* display: flex; */
+            /* width: 60px;
+            display: inline-flex;
+            justify-content: space-evenly; */
+        }
+        .all h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 28px;
+            position: absolute;
+            top: 72px; 
+            left: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 54px;
+            position: absolute;
+            top: 72px;
+            left: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .comedy h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 195px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .T-series h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .News h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 365px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Action h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Mixes h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 535px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Workout h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 80px;
+            position: absolute;
+            top: 72px;
+            left: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Thriller h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 713px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .Romance h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 84px;
+            position: absolute;
+            top: 72px;
+            left: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .NDTV h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 72px;
+            position: absolute;
+            top: 72px;
+            left: 898px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dramedy h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 80px;
+            position: absolute;
+            top: 72px;
+            left: 1148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .RU h5{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 150px;
+            position: absolute;
+            top: 72px;
+            left: 984px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .arrow i{
+            border: 1px solid rgb(120, 119, 119);
+            border-radius: 5px;
+            background-color: rgb(120, 119, 119);
+            width: 20px;
+            position: absolute;
+            top: 72px;
+            left: 1240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: aliceblue;
+            height: 25px;
+        }
+        .arrow i:hover{
+            background-color: rgb(197, 193, 193);
+            border: rgb(197, 193, 193);
+            transition: 0.3s;
+        }
+        .mv-contents h5:hover{
+            background-color: rgb(197, 193, 193);
+            border: rgb(197, 193, 193);
+            transition: 0.3s;
+        }
+        .ads img{
+            position: relative;
+            left: 94px;
+            bottom: 14.6rem;
+            height: 280px;
+            width: 1169px;
+        }
+        .free h5{
+            border: 1px solid rgb(88, 88, 255);
+            border-radius: 12px;
+            width: 130px;
+            height: 28px;
+            position: absolute;
+            top: 15rem;
+            left: 120px;
+            /* text-align: center; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+        }
+        .click-for-more{
+            background-color: rgb(197, 193, 193);
+            border: rgb(197, 193, 193);
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 0.4rem;
+            top: 115px;
+        }
+        .click-for-more:hover{
+            border: rgb(120, 119, 119);
+            background-color: rgb(120, 119, 119);
+        }
+        .videos img{
+            width: 28%;
+            margin-left: 13px;
+
+        }  
+        .videos img:hover{
+            border-radius: 0px;
+            transition: 0.2s;
+            width: 28.3%;
+            overflow: hidden;
+        }
+        .first_content img{
+            position: absolute;
+            top: 430px;
+            left: 100px;
+            display: flex;
+        }
+        .second_content img {
+            position: absolute;
+            top: 430px;
+            margin-left: 490px;
+            display: flex;
+        }
+        .third_content img{
+            position: absolute;
+            top: 430px;
+            margin-left: 870px;
+            display: flex;
+
+        }
+        .forth_content img{
+            position: absolute;
+            left: 100px;
+            top: 770px;
+            display: flex;
+
+        }
+        .fifth_content img{
+            position: absolute;
+            top: 770px;
+            margin-left: 490px;
+            display: flex;
+
+        }
+        .sixth_content img{
+            position: absolute;
+            top: 770px;
+            margin-left: 870px;
+            display: flex;
+        }
+        .videos h5 {
+            font-size: large;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+        }
+        .first_content h5 {
+            padding-left: 164px;
+            padding-top: 22px;
+        }
+        .second_content h5 {
+            position: absolute;
+            background: transparent;
+            /* padding-left: 540px; */
+            width: 310px;
+            top: 642px;
+            left: 540px;
+            /* text-align: top; */
+        }
+        .third_content h5 {
+            position: absolute;
+            background: transparent;
+            width: 310px;
+            top: 642px;
+            left: 920px;
+        }
+        .forth_content h5 {
+            position: absolute;
+            background: transparent;
+            width: 310px;
+            top: 980px;
+            left: 165px;
+        }
+        .fifth_content h5{
+            position: absolute;
+            background: transparent;
+            width: 310px;
+            top: 980px;
+            left: 540px;
+        }
+        .sixth_content h5{
+            position: absolute;
+            background: transparent;
+            width: 310px;
+            top: 980px;
+            left: 920px;
+        }
+        .videos pre {
+            color: rgb(181, 173, 173);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: small;
+        }
+        .first_content pre {
+            padding-left: 92px;
+        }
+        .second_content pre {
+            padding-left: 468px;
+            padding-top: 9px;
+        }
+        .third_content pre {
+            position: absolute;
+            top: 705px;
+            padding-left: 849px;
+            background: transparent;
+        }
+        .forth_content pre {
+            padding-left: 92px;
+            padding-top: 272px;
+        }
+        .fifth_content pre {
+            padding-left: 468px;
+            position: absolute;
+            top: 1045px;
+            background: transparent;
+        }
+        .sixth_content pre {
+            position: absolute;
+            background: transparent;
+            top: 1025px;
+            left: 848px;
+        }
+    
+        .short_top{
+            margin-left: 122px;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            background: transparent;
+        }
+        .shorts img{
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            float: left;
+            width: 18.4%;
+            height: 20%;
+            padding: 5px;
+        }
+        .short1 {
+            margin-left: 115px;
+        }
+        .short2{
+            margin-left: 115px;
+        }
+        .short3{
+            margin-left: 115px;
+        }
+        .short4{
+            margin-left: 115px;
+        }
+        .short5{
+            margin-left: 115px;
+        }
+        .shorts p {
+            color: rgb(181, 173, 173);
+        }
+        /* .shorts h4 {
+            position: absolute;
+            background: transparent;
+            width: fit-content;
+            block-size: fit-content;
+        } */
+        .short1 h4 {
+            position: absolute;
+            background: transparent;
+            top: 420px;
+            width: 170px;
+            left: 122px;
+        }
+        .short1 p{
+            position: absolute;
+            background: transparent;
+            top: 465px;
+            width: 170px;
+            left: 122px;
+            
+        }
+        .short2 h4 {
+            position: absolute;
+            background: transparent;
+            top: 420px;
+            width: 170px;
+            left: 342px;
+        }
+        .short2 p{
+            position: absolute;
+            background: transparent;
+            top: 465px;
+            width: 170px;
+            left: 342px;
+        }
+        .short3 h4{
+            position: absolute;
+            background: transparent;
+            top: 418px;
+            width: 170px;
+            left: 568px;
+        }
+        .short3 p {
+            position: absolute;
+            background: transparent;
+            top: 465px;
+            width: 170px;
+            left: 572px;
+        }
+        .short4 h4 {
+            position: absolute;
+            background: transparent;
+            top: 418px;
+            width: 170px;
+            left: 788px;
+        }
+        .short4 p {
+            position: absolute;
+            background: transparent;
+            top: 465px;
+            width: 170px;
+            left: 788px;
+        }
+        .short5 h4{
+            position: absolute;
+            background: transparent;
+            top: 418px;
+            width: 170px;
+            left: 1010px;
+        }
+        .short5 p {
+            position: absolute;
+            background: transparent;
+            top: 465px;
+            width: 170px;
+            left: 1010px;
+        }
+        .shorts img:hover{
+            transition: 0.2s;
+            width: 18.6%;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-contents">
+            <div class="icon-1">
+                <img src="icon1.png" alt="3 lines">
+            </div>
+            <div class="yt-logo">
+                <img src="yt.png" alt="yt logo">
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="  Search">
+                <i class="fa-solid fa-magnifying-glass" style="color: white; font-size: 20px;"></i>
+            </div>
+            <div class="microphone-border">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+            <div class="create">
+                <i class="fa-solid fa-plus" style="color: white; background: transparent;"></i>
+                <h4 style="color: white; background: transparent;">Create</h4>
+            </div>
+            <div class="bell">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div class="account">
+                <a href="#"><img src="account.jpg" alt=""></a>
+            </div>
+        </div>
+    </div>
+    <div class="left-bar">
+        <div class="left-bar-contents">
+            <div class="home">
+                <i class="fa-solid fa-house-user"></i>
+                <h5 style="font-family: Arial, Helvetica, sans-serif; font-size: small;">Home</h5>
+            </div>
+            <div class="shorts">
+                <i class="fa-solid fa-film"></i>
+                <h5 style="font-family: Arial, Helvetica, sans-serif; font-size: small; position: relative; top:5px;">Shorts</h5>
+            </div>
+            <div class="subscription">
+                <i class="fa-solid fa-clapperboard"></i>
+                <h5 style="font-family: Arial, Helvetica, sans-serif; font-size: small; position: relative; top:5px;">Subscription</h5>
+            </div>
+            <div class="user">
+                <i class="fa-regular fa-circle-user"></i>
+                <h5 style="font-family: Arial, Helvetica, sans-serif; font-size: small; position: relative; top: 5px;">You</h5>
+            </div>
+        </div>
+    </div>
+    <div class="mostly-viewed">
+        <div class="mv-contents">
+            <div class="all">
+                <h5>All</h5>
+            </div>
+            <div class="music">
+                <h5>Music</h5>
+            </div>
+            <div class="comedy">
+                <h5>Comedy</h5>
+            </div>
+            <div class="T-series">
+                <h5>T-series</h5>
+            </div>
+            <div class="News">
+                <h5>News</h5>
+            </div>
+            <div class="Action">
+                <h5>Action</h5>
+            </div>
+            <div class="Mixes">
+                <h5>Mixes</h5>
+            </div>
+            <div class="Workout">
+                <h5>Workout</h5>
+            </div>
+            <div class="Thriller">
+                <h5>Thriller</h5>
+            </div>
+            <div class="Romance">
+                <h5>Romance</h5>
+            </div>
+            <div class="NDTV">
+                <h5>NDTV</h5>
+            </div>
+            <div class="dramedy">
+                <h5>Dramedy</h5>
+            </div>
+            <div class="RU">
+                <h5>Recently Uploaded</h5>
+            </div>
+            <div class="arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+    </div>
+    <div class="ads">
+        <img src="ad2.png" alt="advertisment">
+        <div class="free">
+            <a href="#" style="text-decoration: none;"><h5 style="font-size: 16px; font-family: Arial, Helvetica, sans-serif;">1 month free</h5></a>
+        </div>
+        <div class="click-for-more">
+            <i style="background: transparent; font-size: larger;" class="fa-solid fa-ellipsis-vertical"></i>
+        </div>
+    </div>
+    <div class="videos">
+        <!-- video image + title + subtitle + account icon + option icon -->
+        <div class="first">
+            <div class="first_content">
+                <img src="p1.png" alt="#" style="border-radius: 12px;">
+                <img src="account.jpg" alt="#" style="height: 40px; width: 40px; border-radius: 50%; top: 640px;">
+                <h5>Ek bairagi duja sansari</h5>
+                <pre>
+                    Kaibalya Ray
+                    765 subscribers</pre>
+                </div>
+        </div>
+        <div class="second">
+            <div class="second_content">
+                <img src="p2.png" alt="" style="border-radius: 12px;">
+                <img src="c2.png" alt="#" style="height: 40px; width: 40px; border-radius: 50%; top: 640px;">
+                <h5>Highway (2014) Full Movie | Alia Bhatt & Randeep Hooda in Imtiaz Ali’s Masterpiece A.R. Rahman</h5>
+                <pre>
+                    Hindi Movies
+                    7.51M subscribers
+                </pre>
+                </div>
+            </div>
+        <div class="third">
+            <div class="third_content">
+                <img src="p3.png" alt="" style="border-radius: 12px;">
+                <img src="c3.png" alt="" style="height: 40px; width: 40px; border-radius: 50%; top: 640px;">
+                <h5>Day in My Life as a Software Engineer at Google | Work From Home Edition, QnA</h5>
+                <pre>
+                    Divyanshi Srivastava
+                    31.5K subscribers</pre>
+            </div>
+        </div>
+        <div class="forth">
+            <div class="forth_content">
+                <div class="light" style="background-color: rgb(183, 161, 132); border: 1px solid rgb(183, 161, 132); height: 25px; width: 26%; position: absolute; top: 746px; left: 127px; border-radius: 12px; ">
+                </div>
+                <div class="dark" style="background-color: rgb(214, 164, 99); border: 1px solid rgb(183, 161, 132); height: 25px; width: 27%; position: absolute; top: 756px; left: 120px; border-radius: 12px;"></div>
+                <img src="p4.png" alt="" style="border-radius: 12px;">
+                <img src="c4.png" alt="" style="height: 40px; width: 40px; border-radius: 50%; top: 980px;">
+                <h5>ONEDUO - Illusion (Lyrics / Lyric Video) feat. Jackie Legere</h5>
+                <pre>
+                    WaveMusic
+                    4.77M subscribers</pre>
+            </div>
+        </div>
+        <div class="fifth">
+            <div class="fifth_content">
+                <img src="p5.png" alt="" style="border-radius: 12px;">
+                <img src="c5.png" alt="" style="height: 40px; width: 40px; border-radius: 50%; top: 980px;">
+                <h5>Homemade Potato Smiley / Emoji Fries Recipe || Easy Evening snacks idea for kids</h5>
+                <pre>
+                    Tiffin Box
+                    @kidstiffinbox
+                    1.69M subscribers</pre>
+            </div>
+        </div>
+        <div class="sixth">
+            <div class="sixth_content">
+                <img src="p6.png" alt="" style="border-radius: 12px;">
+                <img src="c6.png" alt="" style="height: 40px; width: 40px; border-radius: 50%; top: 980px;">
+                <h5>Band 9 Level IELTS Quiz: Can You Beat Both Students?</h5>
+                <pre>
+                    IELTS Advantage
+                    3.39M subscribers</pre>
+            </div>
+        </div>
+    </div>
+    <div class="shorts">
+        <div class="short_top" style="display: flex; font-family: Arial, Helvetica, sans-serif; width: 85px; align-items: center; justify-content: space-between;">
+            <i class="fa-solid fa-film" style="color: red; font-size: large;"></i>
+            <h4 style="color: white; font-size: larger; ">Shorts</h4>
+            <a href="">
+            <i class="fa-solid fa-ellipsis-vertical" style="padding-left: 999px; color: aliceblue; font-size: large;"></i>
+        </a>
+        </div>
+        <div class="short1">
+            <img src="nature1.png" alt="#">
+            <h4 style="color: white; font-family: Arial, Helvetica, sans-serif;">So Beautiful 😍 Views In Switzerland 🇨🇭...</h4>
+            <p>2.1M views</p>
+
+        </div>
+        <div class="short2">
+            <img src="nature2.png" alt="#">
+            <h4 style="color: white; font-family: Arial, Helvetica, sans-serif;">Beautiful Nature Whatsapp Status Gr...</h4>
+            <p>3.0M views</p>
+            
+        </div>
+        <div class="short3">
+            <img src="nature3.png" alt="#">
+            <h4 style="color: white; font-family: Arial, Helvetica, sans-serif;">Nature's Symphony❤️  -  Exploring...</h4>
+            <p>0.1M views</p>
+
+        </div>
+        <div class="short4">
+            <img src="nature4.png" alt="#">
+            <h4 style="color: white; font-family: Arial, Helvetica, sans-serif;">What will happen if our Earth gets...</h4>
+            <p>1.1M views</p>
+
+        </div>
+        <div class="short5">
+            <img src="nature5.png" alt="#">
+            <h4 style="color: white; font-family: Arial, Helvetica, sans-serif;">Quasars Are The Brightest Things in...</h4>
+            <p>7.0M views</p>
+        </div>
+    </div>
+
+</body>
+</html>
